@@ -101,10 +101,6 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-function isProjectId(value: string | null): value is ProjectId {
-  return value === "aevumguard" || value === "cartograph" || value === "automation";
-}
-
 function ChevronIcon() {
   return (
     <svg
@@ -217,35 +213,7 @@ export function PortfolioApp() {
     }, 20);
   }, []);
 
-  const syncUrl = useCallback((tab: TabId, project: ProjectId) => {
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("tab", tab);
-      if (tab === "work") {
-        url.searchParams.set("project", project);
-      } else {
-        url.searchParams.delete("project");
-      }
-      window.history.replaceState(null, "", url.toString());
-    } catch {
-      // Ignore if running in restricted context
-    }
-  }, []);
-
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const initialProject = params.get("project");
-      const initialTab = params.get("tab");
-      if (isProjectId(initialProject)) {
-        setActiveProject(initialProject);
-      }
-      if (initialTab === "services") {
-        setActiveTab("services");
-      }
-    } catch {
-      // Ignore invalid URL
-    }
     hasMountedRef.current = true;
 
     return () => {
@@ -263,7 +231,6 @@ export function PortfolioApp() {
     if (hasMountedRef.current) {
       setAnimKey((k) => k + 1);
     }
-    syncUrl(nextTab, activeProject);
     if (focusTab) {
       (nextTab === "work" ? tabWorkRef.current : tabServicesRef.current)?.focus();
     }
@@ -274,7 +241,6 @@ export function PortfolioApp() {
     if (hasMountedRef.current) {
       setAnimKey((k) => k + 1);
     }
-    syncUrl(activeTab, nextProj);
     if (focusTab) {
       projectRefs.current[nextProj]?.focus();
     }
