@@ -14,6 +14,23 @@ interface LightboxState {
   caption: string;
 }
 
+function BrandMark({ surface }: { surface: "light" | "dark" }) {
+  const mainFill = surface === "light" ? "#121915" : "#F5F6F4";
+  const accentFill = surface === "light" ? "#135D43" : "#9FD8B4";
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="10" y="14" width="12" height="36" fill={mainFill} />
+      <polygon points="22,34 42,14 42,32 31,43" fill={mainFill} />
+      <rect x="42" y="32" width="12" height="18" fill={accentFill} />
+    </svg>
+  );
+}
+
 const EMAIL = "muradcift@gmail.com";
 
 const SHOTS: Record<
@@ -275,7 +292,7 @@ export function PortfolioApp() {
             aria-label="Muhammed Murad Ciftci, back to top"
           >
             <span className="brand-mark" aria-hidden="true">
-              M
+              <BrandMark surface="light" />
             </span>
             <span className="brand-name">Murad Ciftci</span>
             <span className="brand-handle mono">@muradcift</span>
@@ -1134,7 +1151,7 @@ export function PortfolioApp() {
         <div className="wrap footer-in">
           <p className="footer-brand">
             <span className="brand-mark brand-mark-sm" aria-hidden="true">
-              M
+              <BrandMark surface="dark" />
             </span>{" "}
             <span>
               &copy; <span className="num">2026</span> Muhammed Murad Ciftci
