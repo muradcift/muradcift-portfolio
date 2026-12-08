@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const SITE_TITLE = "Murad — Automation, Bots, and Agent Tools";
+const SITE_TITLE =
+  "Muhammed Murad Ciftci: MCP, automation, and on-chain tooling";
 const SITE_DESCRIPTION =
-  "Independent developer building Python automation pipelines, Telegram bots, and Web3/MCP tooling delivered as clean source code you own.";
+  "Murad Ciftci (muradcift) builds MCP servers, Python and Telegram automation, and on-chain developer tools. Live projects include AevumGuard and Cartograph.";
 
 const metadataOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -18,13 +19,13 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     type: "website",
-    siteName: "Murad",
+    siteName: "Murad Ciftci",
     images: [
       {
         url: "/media/aevumguard-benchmark.png",
         width: 1280,
         height: 800,
-        alt: "AevumGuard 32-scenario policy benchmark showing 32 of 32 checks passed and an EIP-712 signed verification receipt",
+        alt: "AevumGuard benchmark page showing 32 of 32 scenarios passing and a signed audit receipt",
       },
     ],
   },
@@ -50,7 +51,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
