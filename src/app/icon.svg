@@ -2,5 +2,5 @@
   <rect width="64" height="64" rx="14" fill="#135D43"/>
   <rect x="12" y="16" width="11" height="32" fill="#F5F6F4"/>
   <polygon points="23,34 41,16 41,32 31,42" fill="#F5F6F4"/>
-  <rect x="41" y="32" width="11" height="16" fill="#9FD8B4"/>
+  <rect x="41" y="32" width="11" height="16" fill="#F5F6F4"/>
 </svg>
