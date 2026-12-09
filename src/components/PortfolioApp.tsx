@@ -218,6 +218,16 @@ export function PortfolioApp() {
     return () => observer.disconnect();
   }, []);
 
+  // Close mobile menu on Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   // Preload secondary AevumGuard screenshot
   useEffect(() => {
     const preload = new window.Image();
@@ -239,6 +249,7 @@ export function PortfolioApp() {
     const dialog = dialogRef.current;
     if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
       dialog.showModal();
+      dialog.focus();
     }
   }, []);
 
@@ -458,8 +469,8 @@ export function PortfolioApp() {
                 </figure>
               </div>
               <p className="fig-cap mono">
-                AevumGuard benchmark behind, Cartograph explorer in front. Click
-                either image to enlarge it.
+                AevumGuard benchmark behind, Cartograph explorer in front. Tap
+                or click either image to view full screen.
               </p>
             </div>
           </div>
@@ -1171,6 +1182,7 @@ export function PortfolioApp() {
       <dialog
         className="lightbox"
         ref={dialogRef}
+        tabIndex={-1}
         aria-labelledby="lightboxCaption"
         onClick={(e) => {
           if (e.target === dialogRef.current) {
@@ -1178,17 +1190,17 @@ export function PortfolioApp() {
           }
         }}
       >
-        <form method="dialog" className="lightbox-bar">
-          <span className="mono lightbox-tag">Enlarged image</span>
+        <form method="dialog" className="lightbox-close-wrap">
           <button
-            className="lightbox-close btn btn-pine btn-sm"
+            className="lightbox-close"
             value="close"
             aria-label="Close enlarged image"
           >
-            Close
+            <span aria-hidden="true">&times;</span>
           </button>
         </form>
         <img
+          className="lightbox-img"
           src={lightbox.src}
           alt={lightbox.alt}
           width={1280}
